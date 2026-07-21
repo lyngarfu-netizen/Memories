@@ -1,0 +1,156 @@
+body {
+    background-image: url(bck.jpg);
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 1. Tukar Tajuk "Tambah Gambar" ke warna Emas/Kuning lembut */
+.form-box h3 {
+    color: #ffc107 !important; /* Sama macam warna Galeri Gambar */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* Bagi teks menonjol dari glass effect */
+}
+
+/* 2. Tukar Butang "Simpan Gambar" supaya selari */
+.form-box .btn-primary {
+    background-color: #ffc107 !important;
+    border-color: #ffc107 !important;
+    color: #121212 !important; /* Teks butang warna hitam biar nampak kontras & kemas */
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.form-box .btn-primary:hover {
+    background-color: #e0a800 !important;
+    border-color: #d39e00 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+/* 3. Tukar Butang Toggle (Upload Fail / Tangkap Gambar) */
+.form-box .btn-outline-primary {
+    color: #ffc107 !important;
+    border-color: #ffc107 !important;
+}
+
+.form-box .btn-check:checked + .btn-outline-primary {
+    background-color: #ffc107 !important;
+    color: #121212 !important;
+    border-color: #ffc107 !important;
+}
+
+/* KOTAK SEBELAH KIRI (FORM) - Frosted Glass Effect */
+.form-box {
+    /* Latar belakang hitam lutsinar (25% opacity sahaja) */
+    background: rgba(18, 18, 24, 0.35) !important; 
+    
+    /* Efek Blur/Kaca di belakang kotak */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    /* Garis tepi nipis bercahaya */
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    
+    /* Bayang-bayang lembut */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* KOTAK SEBELAH KANAN (GALERI) - Kekalkan atau selaraskan */
+.gallery-box {
+    background: rgba(26, 28, 35, 0.7) !important; 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* PENAMBAHBAIKAN: Input Field supaya lebih jelas & mesra mata */
+.custom-input {
+    background-color: rgba(13, 14, 18, 0.6) !important; /* Bagi gelap sikit berbanding box */
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+}
+
+.custom-input:focus {
+    background-color: rgba(13, 14, 18, 0.8) !important;
+    border-color: #0d6efd !important;
+}
+
+.custom-input::placeholder {
+    color: #6c757d;
+}
+
+.photo-img {
+    height: 160px;
+    object-fit: cover;
+    border-bottom: 1px solid #2d323f;
+}
+
+.photo-card {
+    transition: transform 0.2s ease;
+}
+
+.photo-card:hover {
+    transform: translateY(-3px);
+}
+
+.clickable-img {
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.clickable-img:hover {
+    filter: brightness(1.1);
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE STYLES (Khusus untuk Telefon/Skrin Kecil)
+   ========================================================= */
+
+@media (max-width: 768px) {
+    /* 1. Kurangkan padding container supaya tidak makan ruang di telefon */
+    .container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        margin-top: 1.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    /* 2. Suai ukuran kotak Glassmorphism di phone */
+    .form-box, .gallery-box {
+        padding: 1.25rem !important; /* Kecilkan sikit padding dalam */
+        border-radius: 16px !important;
+        margin-bottom: 1.5rem; /* Tambah jarak antara form dan galeri bila bertimbun */
+    }
+
+    /* 3. Kecilkan saiz tajuk supaya tak terabai/terpotong */
+    .form-box h3, .gallery-box h3 {
+        font-size: 1.4rem !important;
+        text-align: center; /* Bagi tajuk duk tengah di phone */
+    }
+
+    /* 4. Butang pilihan sumber (Upload / Kamera) disusun atas-bawah jika terlalu sempit */
+    .btn-group {
+        flex-direction: column;
+    }
+
+    .btn-group .btn {
+        border-radius: 8px !important;
+        margin-bottom: 6px;
+    }
+
+    /* 5. Pelarasan Kamera & Preview di Phone */
+    #webcam {
+        max-height: 180px !important;
+    }
+
+    /* 6. Gambar dalam Galeri */
+    .photo-img {
+        height: 180px !important; /* Tingkatkan sikit ketinggian gambar di phone biar jelas */
+    }
+
+    /* 7. Butang Simpan & Padam lebih mudah ditekan guna ibu jari (Touch-Friendly) */
+    .form-box .btn-primary {
+        padding: 12px !important;
+        font-size: 1rem;
+    }
+}
